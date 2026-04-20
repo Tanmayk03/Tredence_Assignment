@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+/* React Flow base styles (handles handles, edges, controls). */
+@import 'reactflow/dist/style.css';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
