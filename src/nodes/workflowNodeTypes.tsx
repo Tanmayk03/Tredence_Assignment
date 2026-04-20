@@ -5,6 +5,8 @@ import { nodeTitle } from '../utils/simulationOrder';
 const shell =
   'min-w-[140px] rounded-lg border bg-white px-3 py-2 text-sm shadow-sm transition-shadow';
 const selectedRing = 'ring-2 ring-sky-500 ring-offset-2';
+const handle =
+  '!h-3 !w-3 !bg-slate-600 !border-2 !border-white shadow-sm';
 
 function NodeChrome({
   color,
@@ -28,61 +30,61 @@ function NodeChrome({
 /** Start: only outgoing */
 export function StartNode({ data, selected }: NodeProps<WorkflowNodeData>) {
   return (
-    <>
+    <div className="relative">
       <NodeChrome color="text-emerald-600" label="Start" selected={!!selected}>
         {nodeTitle(data)}
       </NodeChrome>
-      <Handle type="source" position={Position.Bottom} className="!h-2 !w-2 !bg-slate-500" />
-    </>
+      <Handle type="source" position={Position.Bottom} className={handle} />
+    </div>
   );
 }
 
 /** Task / Approval / Automated: in + out */
 export function TaskNode({ data, selected }: NodeProps<WorkflowNodeData>) {
   return (
-    <>
-      <Handle type="target" position={Position.Top} className="!h-2 !w-2 !bg-slate-500" />
+    <div className="relative">
+      <Handle type="target" position={Position.Top} className={handle} />
       <NodeChrome color="text-sky-600" label="Task" selected={!!selected}>
         {nodeTitle(data)}
       </NodeChrome>
-      <Handle type="source" position={Position.Bottom} className="!h-2 !w-2 !bg-slate-500" />
-    </>
+      <Handle type="source" position={Position.Bottom} className={handle} />
+    </div>
   );
 }
 
 export function ApprovalNode({ data, selected }: NodeProps<WorkflowNodeData>) {
   return (
-    <>
-      <Handle type="target" position={Position.Top} className="!h-2 !w-2 !bg-slate-500" />
+    <div className="relative">
+      <Handle type="target" position={Position.Top} className={handle} />
       <NodeChrome color="text-amber-600" label="Approval" selected={!!selected}>
         {nodeTitle(data)}
       </NodeChrome>
-      <Handle type="source" position={Position.Bottom} className="!h-2 !w-2 !bg-slate-500" />
-    </>
+      <Handle type="source" position={Position.Bottom} className={handle} />
+    </div>
   );
 }
 
 export function AutomatedNode({ data, selected }: NodeProps<WorkflowNodeData>) {
   return (
-    <>
-      <Handle type="target" position={Position.Top} className="!h-2 !w-2 !bg-slate-500" />
+    <div className="relative">
+      <Handle type="target" position={Position.Top} className={handle} />
       <NodeChrome color="text-violet-600" label="Automated" selected={!!selected}>
         {nodeTitle(data)}
       </NodeChrome>
-      <Handle type="source" position={Position.Bottom} className="!h-2 !w-2 !bg-slate-500" />
-    </>
+      <Handle type="source" position={Position.Bottom} className={handle} />
+    </div>
   );
 }
 
 /** End: only incoming */
 export function EndNode({ data, selected }: NodeProps<WorkflowNodeData>) {
   return (
-    <>
-      <Handle type="target" position={Position.Top} className="!h-2 !w-2 !bg-slate-500" />
+    <div className="relative">
+      <Handle type="target" position={Position.Top} className={handle} />
       <NodeChrome color="text-rose-600" label="End" selected={!!selected}>
         {nodeTitle(data)}
       </NodeChrome>
-    </>
+    </div>
   );
 }
 

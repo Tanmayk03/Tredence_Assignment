@@ -1,5 +1,11 @@
 import { useCallback, type DragEvent } from 'react';
-import ReactFlow, { Background, Controls, ReactFlowProvider, useReactFlow } from 'reactflow';
+import ReactFlow, {
+  Background,
+  ConnectionMode,
+  Controls,
+  ReactFlowProvider,
+  useReactFlow,
+} from 'reactflow';
 import { useWorkflowStore } from '../store/workflowStore';
 import { workflowNodeTypes } from '../nodes/workflowNodeTypes';
 import type { WorkflowNodeKind } from '../types';
@@ -50,6 +56,7 @@ function WorkflowCanvasInner() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        connectionMode={ConnectionMode.Loose}
         nodeTypes={workflowNodeTypes}
         onSelectionChange={({ nodes: selected }) => {
           setSelectedNodeId(selected[0]?.id ?? null);
