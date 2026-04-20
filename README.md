@@ -1,6 +1,6 @@
-# Workflow Designer (React + TypeScript + Vite)
+# FlowForge (Workflow Designer)
 
-A scalable **Workflow Designer** inspired by **Zapier / Node-RED**. Build workflows visually using a drag-and-drop canvas, configure each node with dynamic forms, validate structure, and run a mock step-by-step simulation.
+**FlowForge** is a scalable **Workflow Designer** inspired by **Zapier / Node-RED**. Build workflows visually using a drag-and-drop canvas, configure each node with dynamic forms, validate structure, and run a mock step-by-step simulation.
 
 ## Highlights
 
